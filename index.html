@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#fff;
+  --muted:rgba(255,255,255,.68);
+  --glass:rgba(255,255,255,.07);
+  --edge:rgba(255,255,255,.2);
+  --r:26px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  margin:0;background:#050505;color:var(--ink);
+  font-family:"Space Grotesk",system-ui,sans-serif;font-size:17px;line-height:1.8;
+  overflow-x:hidden;
+}
+
+/* خلفية: كتل رمادية تتحرك ببطء حتى يبين تأثير الزجاج */
+.blob{position:fixed;z-index:-1;border-radius:50%;background:#fff;filter:blur(70px);
+  animation:drift 24s ease-in-out infinite alternate;pointer-events:none}
+.b1{width:60vmax;height:60vmax;top:-22vmax;right:-18vmax;opacity:.17}
+.b2{width:50vmax;height:50vmax;bottom:-18vmax;left:-18vmax;opacity:.1;animation-duration:32s}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+
+/* الزجاج */
+.glass{
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(22px) saturate(140%);
+  backdrop-filter:blur(22px) saturate(140%);
+  border:1px solid var(--edge);
+  border-radius:var(--r);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 20px 50px rgba(0,0,0,.45);
+}
+
+/* شريط التنقل */
+.nav{
+  position:fixed;z-index:20;left:50%;transform:translateX(-50%);
+  top:calc(env(safe-area-inset-top,0px) + 10px);
+  display:flex;gap:4px;padding:6px;border-radius:999px;
+}
+.nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.92rem;
+  padding:4px 14px;border-radius:999px;transition:background .2s}
+.nav a:hover,.nav a:active{background:rgba(255,255,255,.16)}
+a:focus-visible,.lb:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+main{max-width:760px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 76px) 16px calc(env(safe-area-inset-bottom,0px) + 40px)}
+section{margin-bottom:20px}
+h1,h2{margin:0}
+h2{font-size:1.25rem;font-weight:500;margin-bottom:10px}
+p{margin:0;color:var(--muted)}
+
+/* مربع الساعة */
+.hero{padding:28px 22px}
+.clock{text-align:center;padding-bottom:22px;border-bottom:1px solid var(--edge)}
+.time{display:flex;justify-content:center;align-items:baseline;gap:8px;
+  font-weight:700;font-variant-numeric:tabular-nums;line-height:1;
+  font-size:clamp(3.6rem,19vw,6.6rem);letter-spacing:-.02em}
+.sec{font-size:.4em;font-weight:500;color:var(--muted)}
+.date{margin-top:10px;font-size:.95rem;color:var(--muted)}
+.profile{display:flex;align-items:center;gap:16px;margin:22px 0 12px}
+.avatar{width:76px;height:76px;border-radius:50%;object-fit:cover;
+  border:2px solid var(--edge);filter:grayscale(1)}
+h1{font-size:1.9rem;font-weight:700;line-height:1.2}
+.role{color:var(--ink);min-height:1.8em}
+.caret{display:inline-block;width:2px;height:1.1em;background:#fff;margin-inline-start:3px;
+  vertical-align:-.2em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.bio{max-width:60ch}
+
+/* شريط الصور */
+.gallery h2{padding:0 6px}
+.row{overflow:hidden;direction:ltr;margin-bottom:14px;border-radius:var(--r);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;width:max-content;animation:scroll 55s linear infinite}
+.track.rev{animation-direction:reverse;animation-duration:65s}
+.row:hover .track,.row:active .track{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.item{margin-right:14px;padding:6px;border-radius:22px;flex:none;
+  background:var(--glass);border:1px solid var(--edge);cursor:zoom-in}
+.item img{display:block;height:200px;width:auto;border-radius:16px;
+  filter:grayscale(1) contrast(1.05);transition:filter .45s}
+.item:hover img,.item:active img{filter:grayscale(0)}
+
+/* مربعات عني */
+.grid{display:grid;gap:20px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+.card{padding:24px 22px}
+.grid .card{height:100%}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.tags li{border:1px solid var(--edge);border-radius:999px;padding:0 14px;font-size:.95rem}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.links a{color:var(--ink);text-decoration:none;font-weight:500;padding:6px 20px;
+  border:1px solid var(--edge);border-radius:999px;background:rgba(255,255,255,.06);
+  transition:background .2s,color .2s}
+.links a:hover,.links a:active{background:#fff;color:#000}
+footer{text-align:center;color:var(--muted);font-size:.9rem;margin-top:28px}
+
+/* عرض الصورة بحجم كبير */
+.lb{position:fixed;inset:0;z-index:50;display:none;place-items:center;
+  background:rgba(0,0,0,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:zoom-out}
+.lb.open{display:grid}
+.lb img{max-width:92vw;max-height:86vh;border-radius:18px;border:1px solid var(--edge)}
+
+@media(prefers-reduced-motion:reduce){
+  .blob,.track,.caret{animation:none}
+  .row{overflow-x:auto}
+}
+</style>
+</head>
+<body>
+<span class="blob b1"></span><span class="blob b2"></span>
+
+<nav class="glass nav">
+  <a href="#top">Home</a>
+  <a href="#gallery">Photos</a>
+  <a href="#about">About</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<main id="top">
+
+  <!-- مربع الساعة + التعريف -->
+  <section class="glass hero">
+    <div class="clock" aria-live="off">
+      <div class="time" dir="ltr"><span id="hm">00:00</span><span class="sec" id="ss">00</span></div>
+      <div class="date" id="date"></div>
+    </div>
+    <div class="profile">
+      <img class="avatar" src="images/me.jpg" alt="Me" onerror="this.remove()">
+      <div>
+        <h1>HAKIM</h1>
+        <p class="role"><span id="role"></span><i class="caret"></i></p>
+      </div>
+    </div>
+    <p class="bio">Hello everyone, Hakim here. I am learning programming, I mess up a lot and I barely study. Pray for me ^_^</p>
+  </section>
+
+  <!-- شريط الصور -->
+  <section id="gallery" class="gallery">
+    <h2>Photos</h2>
+    <div class="row" id="row1"><div class="track"></div></div>
+    <div class="row" id="row2"><div class="track rev"></div></div>
+  </section>
+
+  <!-- عني -->
+  <section id="about" class="grid">
+    <article class="glass card">
+      <h2>About</h2>
+      <p>Hakim loves you ♥</p>
+    </article>
+    <article class="glass card">
+      <h2>Skills</h2>
+      <ul class="tags">
+        <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Python</li>
+      </ul>
+    </article>
+  </section>
+
+  <!-- تواصل -->
+  <section id="contact" class="glass card">
+    <h2>Contact</h2>
+    <div class="links">
+      <a href="https://instagram.com/YOUR_USERNAME" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://discord.com/users/YOUR_DISCORD_ID" target="_blank" rel="noopener">Discord</a>
+      <a href="https://github.com/YOUR_USERNAME" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </section>
+
+  <footer>© <span id="y"></span> HAKIM</footer>
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-label="Photo viewer"><img alt=""></div>
+<script>
+/* ===== إعدادات تعدلها بنفسك ===== */
+const TITLES = ['Programming Student', 'Web Developer', 'Anime Fan']; // ألقابك (تتبدل بالكتابة)
+const IMAGE_COUNT = 15;   // عدد الصور بمجلد images
+const IMAGE_EXT = 'jpg';  // امتداد الصور: jpg أو png أو webp
+/* ================================ */
+
+// الساعة
+const hm = document.getElementById('hm');
+const ss = document.getElementById('ss');
+const dateEl = document.getElementById('date');
+const pad = n => String(n).padStart(2, '0');
+function tick() {
+  const d = new Date();
+  hm.textContent = pad(d.getHours()) + ':' + pad(d.getMinutes());
+  ss.textContent = pad(d.getSeconds());
+  dateEl.textContent = d.toLocaleDateString('en-US', {
+    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+  });
+}
+tick();
+setInterval(tick, 1000);
+
+// كتابة اللقب
+const roleEl = document.getElementById('role');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (still) {
+  roleEl.textContent = TITLES[0];
+} else {
+  let t = 0, c = 0, del = false;
+  (function type() {
+    const word = TITLES[t];
+    c += del ? -1 : 1;
+    roleEl.textContent = word.slice(0, c);
+    let wait = del ? 45 : 110;
+    if (!del && c === word.length) { del = true; wait = 1400; }
+    else if (del && c === 0) { del = false; t = (t + 1) % TITLES.length; wait = 350; }
+    setTimeout(type, wait);
+  })();
+}
+
+ // شريط الصور (نسختين حتى يدور بدون انقطاع)
+const lb = document.getElementById('lb');
+const lbImg = lb.querySelector('img');
+
+const PHOTOS = [
+  'thumb-1920-302650.jpg',
+  'IMG_ce3d62cf-ca3e-4c47-9905-4e0f447e16fc.jpg',
+  'IMG_bda2c370-32fb-4bd1-a156-7c34fe0e168b.jpg',
+  'IMG_aa8471e0-825b-4d08-8636-9664a2c31792.jpg',
+  'IMG_8f7bb565-0b76-4c6b-b5f8-88b5416e80f8.jpg',
+  'IMG_7b7ca901-de8e-41e9-baf5-3904c3fa7445.jpg',
+  'IMG_750a812b-ffbb-46e0-adda-0c69b5b6a936.jpg',
+  'IMG_5896d719-8a4c-410f-9fc3-c080968a0dbb.jpg',
+  'IMG_50c76b5d-f840-4aa8-9d5c-7ed09fbafccd.jpg',
+  'artworks-000210092813-vxvp7k-t1080x1080.jpg'
+];
+
+function fill(track, reverse) {
+  const nums = reverse ? [...PHOTOS].reverse() : PHOTOS;
+
+  for (let copy = 0; copy < 2; copy++) {
+    nums.forEach(name => {
+      const src = 'images/' + name;
+      const box = document.createElement('div');
+      box.className = 'item';
+
+      const img = new Image();
+      img.src = src;
+      img.alt = 'Photo';
+      img.loading = 'lazy';
+      img.onerror = () => box.remove();
+
+      box.appendChild(img);
+      box.onclick = () => {
+        lbImg.src = src;
+        lb.classList.add('open');
+      };
+
+      track.appendChild(box);
+    });
+  }
+}
+
+fill(document.querySelector('#row1 .track'), false);
+fill(document.querySelector('#row2 .track'), true);
+lb.onclick = () => lb.classList.remove('open');
+addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+
+document.getElementById('y').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
